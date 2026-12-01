@@ -18,3 +18,10 @@ bin/version-assets   # rode depois de mudar qualquer arquivo em static/css ou st
 ```
 
 Deploy: veja [deploy/README.md](deploy/README.md).
+
+## Atualizações
+
+- **Dependabot** (`.github/dependabot.yml`) abre PRs toda segunda para módulos Go, imagens Docker (fixadas por digest) e GitHub Actions (fixadas por SHA).
+- **CI** (`.github/workflows/ci.yml`) roda gofmt, `go vet`, testes, `govulncheck`, confere o `?v=` dos assets e builda a imagem em ARM. Também roda toda segunda, para pegar vulnerabilidades novas sem precisar de commit.
+- **Auto-merge**: PRs do Dependabot de patch, minor (exceto imagens Docker) e digest são mesclados sozinhos quando o CI passa — e o merge na `main` faz o deploy. Majors e a troca de versão do Go (`golang:1.x` no Dockerfile + `go` no `go.mod`) ficam para revisão.
+- Use uma versão do Go com suporte (as duas últimas); o CI e a imagem usam o patch mais recente da versão do `go.mod`.
